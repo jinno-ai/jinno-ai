@@ -1,0 +1,29 @@
+updated_at: "2026-01-26T00:00:00Z"
+invariants:
+  - id: "INV-REPO-001"
+    related_terms: ["Repository"]
+    status: "stable"
+    strength: "hard"
+    statement: "既存ディレクトリがある場合はスキップする"
+    rationale: "誤操作による既存リポジトリの上書きを防止"
+    assumptions: []
+    evidence:
+      - source: "clone_all_repos.py#L161-L164"
+        quote: "if target_path.exists(): to_skip.append((repo, target_path, '既存ディレクトリ'))"
+    checks:
+      - type: "code"
+        target: "clone_all_repos.py#L161-L164"
+  
+  - id: "INV-WORKSPACE-001"
+    related_terms: ["VSCodeWorkspace", "Repository"]
+    status: "stable"
+    strength: "hard"
+    statement: "既にワークスペースにあるリポジトリは追加しない"
+    rationale: "重複追加によるワークスペース設定の肥大化を防止"
+    assumptions: []
+    evidence:
+      - source: "add_repos_to_workspace.py#L184-L189"
+        quote: "if abs_path in current_paths: already_added.append(repo_path)"
+    checks:
+      - type: "code"
+        target: "add_repos_to_workspace.py#L184-L189"

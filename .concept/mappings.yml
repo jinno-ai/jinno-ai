@@ -1,0 +1,34 @@
+updated_at: "2026-01-26T00:00:00Z"
+mappings:
+  GitHubOrganization:
+    code_symbols:
+      - "clone_all_repos.py::function get_org_repos"
+      - "clone_all_repos.py::variable org"
+    api:
+      - "https://api.github.com/orgs/{org}/repos"
+      - "https://api.github.com/users/{org}/repos"
+  
+  Repository:
+    code_symbols:
+      - "clone_all_repos.py::variable repos"
+      - "clone_all_repos.py::variable repo"
+    db: []
+    api:
+      - "GitHub API /repos endpoint"
+  
+  GitClone:
+    code_symbols:
+      - "clone_all_repos.py::function clone_repo"
+      - "clone_all_repos.py::subprocess.run(['git', 'clone', '--depth=1'])"
+  
+  GitHubToken:
+    code_symbols:
+      - "clone_all_repos.py::variable token"
+      - "clone_all_repos.py::headers['Authorization']"
+  
+  VSCodeWorkspace:
+    code_symbols:
+      - "add_repos_to_workspace.py::variable workspace"
+      - "add_repos_to_workspace.py::variable ws_data"
+    file_format:
+      - "*.code-workspace (JSON)"

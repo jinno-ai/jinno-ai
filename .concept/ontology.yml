@@ -1,0 +1,86 @@
+version: "0.3"
+updated_at: "2026-01-26T00:00:00Z"
+canonical_terms:
+  GitHubOrganization:
+    id: "TERM-GITHUB-ORG"
+    layer: "core"
+    status: "stable"
+    definition: "GitHubの組織またはユーザーアカウント"
+    synonyms: ["組織", "GitHub組織", "org"]
+    boundaries:
+      includes: ["リポジトリを所有する", "APIでアクセス可能"]
+      excludes: ["単一のリポジトリ", "ユーザー個人（組織でない場合）"]
+    lifecycle: ["Active", "Inactive"]
+    related_terms: ["Repository", "GitHubAPI"]
+    assumptions: []
+    evidence:
+      - source: "clone_all_repos.py#L37-L85"
+        quote: "GitHub APIで組織/ユーザーのリポジトリ一覧を取得"
+  
+  Repository:
+    id: "TERM-REPO"
+    layer: "core"
+    status: "stable"
+    definition: "Gitリポジトリ（クローン対象）"
+    synonyms: ["リポジトリ", "repo"]
+    boundaries:
+      includes: ["Gitで管理される", "GitHubでホストされる"]
+      excludes: ["ローカルのみのディレクトリ"]
+    lifecycle: ["Cloned", "Skipped", "Failed"]
+    related_terms: ["GitHubOrganization", "GitClone"]
+    assumptions: []
+    evidence:
+      - source: "clone_all_repos.py#L88-L104"
+        quote: "git clone --depth=1でリポジトリをクローンする"
+  
+  GitClone:
+    id: "TERM-GIT-CLONE"
+    layer: "core"
+    status: "stable"
+    definition: "git cloneコマンドによるリポジトリの複製"
+    synonyms: ["クローン", "git clone"]
+    boundaries:
+      includes: ["--depth=1オプション使用", "shallow clone"]
+      excludes: ["フルクローン", "fetchのみ"]
+    lifecycle: ["Success", "Failed", "Timeout"]
+    related_terms: ["Repository"]
+    assumptions:
+      - id: "ASM-GIT-CLONE-001"
+        text: "AUTO: --depth=1でシャロークローンすることでディスク容量を節約"
+        decision_key: "AUTO:GitClone.depth:shallow"
+        expires_after_runs: 20
+    evidence:
+      - source: "clone_all_repos.py#L92"
+        quote: "git clone --depth=1"
+  
+  GitHubToken:
+    id: "TERM-GITHUB-TOKEN"
+    layer: "domain"
+    status: "stable"
+    definition: "GitHub Personal Access Token（認証用）"
+    synonyms: ["Token", "GitHub PAT", "認証トークン"]
+    boundaries:
+      includes: ["プライベートリポジトリアクセス", "APIレート制限緩和"]
+      excludes: ["パスワード", "SSH鍵"]
+    lifecycle: ["Valid", "Expired", "Invalid"]
+    related_terms: ["GitHubOrganization"]
+    assumptions: []
+    evidence:
+      - source: "clone_all_repos.py#L44-L45"
+        quote: "Authorization: token {token}"
+  
+  VSCodeWorkspace:
+    id: "TERM-VSCODE-WORKSPACE"
+    layer: "domain"
+    status: "stable"
+    definition: "VSCodeのマルチルートワークスペース設定ファイル"
+    synonyms: ["ワークスペース", "*.code-workspace"]
+    boundaries:
+      includes: ["複数のフォルダを含む", "JSON形式"]
+      excludes: ["単一フォルダプロジェクト"]
+    lifecycle: ["Active", "Updated"]
+    related_terms: ["Repository"]
+    assumptions: []
+    evidence:
+      - source: "add_repos_to_workspace.py#L28-L42"
+        quote: "*.code-workspaceファイルを検索"

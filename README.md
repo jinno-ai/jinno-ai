@@ -178,4 +178,33 @@ I specialize in:
 
 ---
 
+## 🔧 Repository Tools
+
+### clone_all_repos.py
+
+jinno-ai組織の全リポジトリを一括クローンするCLIツール。
+
+```bash
+# インストール
+pip install -r requirements.txt
+
+# 使い方
+python clone_all_repos.py                    # ~/に全リポをクローン
+python clone_all_repos.py --dry-run          # 対象を確認（実行せず）
+python clone_all_repos.py -t /path/to/dir    # 指定ディレクトリにクローン
+python clone_all_repos.py --token $GITHUB_TOKEN  # プライベートリポも対象
+
+# 環境変数でトークンを設定可能
+export GITHUB_TOKEN=ghp_xxxxx
+python clone_all_repos.py
+```
+
+**特徴:**
+- 🚀 リッチなコンソール表示（進捗バー、テーブル）
+- ⏭️ 既存ディレクトリは自動スキップ
+- 🔒 GitHub Token対応（プライベートリポ対応）
+- 🏃 `--dry-run`で事前確認可能
+
+---
+
 ⭐️ From [jinno-ai](https://github.com/jinno-ai) - Building the future of AI, one commit at a time

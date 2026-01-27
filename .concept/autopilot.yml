@@ -1,0 +1,11 @@
+version: "1.0"
+commands:
+  lint: "python -m pylint *.py --errors-only"
+  test: "python implementation_test_flow.py --dry-run"
+  build: "echo 'No build step required for Python scripts'"
+budget:
+  max_cycles: 5
+  max_files: 25
+  max_loc_add: 800
+  max_loc_del: 800
+mode: "commit"
